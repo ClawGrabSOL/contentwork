@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>$CONTENTWORK — Go live. Complete the bounty. Earn SOL.</title>
+<meta name="description" content="CONTENTWORK is the creator bounty marketplace where every task must be completed live on stream. Real creators. Real streams. Real content." />
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="apple-touch-icon" href="logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f7f7f7;
+    --ink: #0a0a0a;
+    --ink-2: #404040;
+    --ink-3: #8a8a8a;
+    --line: #e5e5e5;
+    --line-2: #d4d4d4;
+    --black: #0a0a0a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+
+  /* NAV */
+  nav.top {
+    background: var(--bg);
+    border-bottom: 2px solid var(--black);
+    position: sticky; top: 0; z-index: 50;
+  }
+  nav.top .inner {
+    max-width: 1180px; margin: 0 auto;
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  }
+  nav.top .brand { display: flex; align-items: center; gap: 10px; }
+  nav.top .brand img { height: 30px; width: auto; object-fit: contain; }
+  nav.top .links { display: flex; gap: 30px; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  nav.top .links a:hover { text-decoration: underline; }
+  nav.top .select-wallet {
+    background: var(--black); color: #fff;
+    padding: 10px 18px;
+    font-weight: 900; font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer;
+    border: 2px solid var(--black);
+  }
+  nav.top .select-wallet:hover { background: #fff; color: var(--black); }
+
+  /* HERO */
+  .hero {
+    background: var(--bg);
+    padding: 80px 0 70px;
+    text-align: center;
+    border-bottom: 2px solid var(--black);
+    position: relative;
+  }
+  .hero .logo-big {
+    max-width: 720px;
+    width: 90%;
+    margin: 0 auto 18px;
+  }
+  .hero .tagline {
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    margin-bottom: 26px;
+    color: var(--black);
+  }
+  .hero .lede {
+    max-width: 720px;
+    margin: 0 auto 18px;
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .hero .lede strong { color: var(--black); }
+  .hero .nofakes {
+    font-weight: 900;
+    color: var(--black);
+    letter-spacing: 0.02em;
+    font-size: 14px;
+    margin: 20px auto 6px;
+    line-height: 1.7;
+  }
+  .hero .real {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-3);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .hero .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .hero .btn {
+    background: var(--black); color: #fff;
+    padding: 14px 26px;
+    font-weight: 900; font-size: 13px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 2px solid var(--black);
+    cursor: pointer;
+  }
+  .hero .btn:hover { background: #fff; color: var(--black); }
+  .hero .btn.outline {
+    background: #fff; color: var(--black);
+  }
+  .hero .btn.outline:hover { background: var(--black); color: #fff; }
+
+  /* HOW IT WORKS */
+  .how { padding: 70px 0; background: var(--bg-soft); border-bottom: 2px solid var(--black); }
+  .section-head {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+  .section-head h2 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .section-head .underline {
+    display: inline-block;
+    width: 80px;
+    height: 4px;
+    background: var(--black);
+    margin-top: 14px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .step {
+    background: #fff;
+    border: 2px solid var(--black);
+    padding: 22px 18px;
+    display: flex; flex-direction: column;
+    min-height: 200px;
+  }
+  .step .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .step h3 {
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .step p {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
+  /* BOUNTIES */
+  .bounties { padding: 70px 0; background: var(--bg); border-bottom: 2px solid var(--black); }
+  .bounty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .bounty {
+    background: #fff;
+    border: 2px solid var(--black);
+    display: flex; flex-direction: column;
+    transition: transform .15s ease;
+  }
+  .bounty:hover { transform: translateY(-3px); }
+  .bounty .top-bar {
+    background: var(--black);
+    color: #fff;
+    padding: 8px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .bounty .top-bar .live-dot {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .bounty .top-bar .live-dot::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    animation: pulse 1.4s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .bounty .body {
+    padding: 22px 20px 0;
+    flex: 1;
+    display: flex; flex-direction: column;
+  }
+  .bounty h3 {
+    font-size: 19px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+  }
+  .bounty .reward {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+  .bounty .reward strong {
+    color: var(--black);
+    font-weight: 700;
+  }
+  .bounty .desc {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .bounty .desc .quote {
+    display: block;
+    border-left: 3px solid var(--black);
+    padding-left: 12px;
+    margin: 10px 0;
+    font-style: italic;
+    color: var(--black);
+    font-weight: 600;
+  }
+  .bounty .desc .note {
+    display: block;
+    margin-top: 10px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .bounty .foot {
+    padding: 14px 20px;
+    border-top: 2px solid var(--black);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .bounty .foot .status {
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--ink-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .bounty .foot .claim {
+    background: var(--black); color: #fff;
+    padding: 9px 16px;
+    font-weight: 900; font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 2px solid var(--black);
+    cursor: pointer;
+  }
+  .bounty .foot .claim:hover { background: #fff; color: var(--black); }
+
+  /* OUTRO */
+  .outro {
+    padding: 80px 0;
+    text-align: center;
+    background: var(--bg);
+  }
+  .outro p {
+    font-size: clamp(20px, 2.6vw, 32px);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    max-width: 760px;
+    margin: 0 auto;
+    line-height: 1.3;
+  }
+  .outro p .highlight {
+    background: var(--black);
+    color: #fff;
+    padding: 0 10px;
+  }
+
+  /* FOOTER */
+  footer { background: #fff; padding: 24px 0; border-top: 2px solid var(--black); font-size: 12px; color: var(--ink-3); }
+  footer .inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+  footer .left { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  footer .left img { height: 18px; width: auto; }
+  footer .right { display: flex; gap: 18px; font-weight: 700; }
+  footer .right a:hover { color: var(--black); text-decoration: underline; }
+
+  /* Wallet modal */
+  .wallet-modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100; padding: 20px;
+  }
+  .wallet-modal-bg.open { display: flex; }
+  .wallet-modal { background: #fff; border: 2px solid var(--black); max-width: 380px; width: 100%; padding: 24px; }
+  .wallet-modal h3 { font-size: 20px; font-weight: 900; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .wallet-modal p { font-size: 13px; color: var(--ink-2); margin-bottom: 18px; }
+  .wallet-modal .wlist { display: flex; flex-direction: column; gap: 8px; }
+  .wallet-modal .wlist button {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    border: 2px solid var(--black);
+    background: #fff;
+    font-weight: 800; font-size: 14px;
+    width: 100%;
+  }
+  .wallet-modal .wlist button:hover { background: var(--black); color: #fff; }
+  .wallet-modal .close {
+    background: none; border: none;
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-top: 16px; color: var(--ink-3);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1100px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 980px) {
+    nav.top .links { display: none; }
+    .bounty-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .steps { grid-template-columns: 1fr; }
+    .bounty-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top">
+  <div class="inner">
+    <div class="brand">
+      <img src="logo.png" alt="CONTENTWORK" />
+    </div>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#bounties">Bounties</a>
+    </div>
+    <button class="select-wallet" onclick="openWalletModal()">Connect Wallet</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <img class="logo-big" src="logo.png" alt="CONTENTWORK" />
+    <div class="tagline">Go live. Complete the bounty. Earn SOL.</div>
+    <p class="lede">
+      <strong>CONTENTWORK</strong> is the creator bounty marketplace where every task must be completed live on stream.
+    </p>
+    <p class="lede">
+      Connect your wallet, pick a bounty, start a Twitch stream, and place the assigned ticker on-screen for the entire broadcast. Complete the challenge live, upload proof, and get paid in SOL when the stream is verified.
+    </p>
+    <div class="nofakes">
+      No fake engagement. No screenshots. No edited videos.
+    </div>
+    <div class="real">Real creators · Real streams · Real content</div>
+    <div class="actions">
+      <a class="btn" href="#bounties">Browse Bounties</a>
+      <button class="btn outline" onclick="openWalletModal()">Connect Wallet</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Pick a bounty</h3>
+        <p>Browse live creator challenges with SOL rewards attached.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Go live</h3>
+        <p>Start a Twitch stream in the Crypto category and place the assigned ticker permanently on-screen.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Complete the task</h3>
+        <p>Perform the bounty requirements live while streaming.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>Submit proof</h3>
+        <p>Upload your stream VOD and claim your reward.</p>
+      </div>
+      <div class="step">
+        <div class="num">05</div>
+        <h3>Get paid</h3>
+        <p>Verified completions are paid automatically in SOL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN BOUNTIES -->
+<section class="bounties" id="bounties">
+  <div class="container">
+    <div class="section-head">
+      <h2>Open Bounties</h2>
+      <div class="underline"></div>
+    </div>
+    <div class="bounty-grid" id="bountyGrid"></div>
+  </div>
+</section>
+
+<!-- OUTRO -->
+<section class="outro">
+  <div class="container">
+    <p>
+      The internet runs on content.<br/>
+      <span class="highlight">ContentWORK</span> pays for it.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container inner">
+    <div class="left">
+      <img src="logo.png" alt="" />
+      <span>$CONTENTWORK © 2026 · go live. complete. earn.</span>
+    </div>
+    <div class="right">
+      <a href="#">X / Twitter</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WALLET MODAL -->
+<div class="wallet-modal-bg" id="walletModal" onclick="if(event.target===this)closeWalletModal()">
+  <div class="wallet-modal">
+    <h3>Connect Wallet</h3>
+    <p>Connect a Solana wallet to claim a bounty and receive the payout when your stream is verified.</p>
+    <div class="wlist">
+      <button onclick="connectWallet('Phantom')">Phantom <span>👻</span></button>
+      <button onclick="connectWallet('Solflare')">Solflare <span>🔥</span></button>
+      <button onclick="connectWallet('Backpack')">Backpack <span>🎒</span></button>
+      <button onclick="connectWallet('Glow')">Glow <span>✨</span></button>
+    </div>
+    <button class="close" onclick="closeWalletModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  const BOUNTIES = [
+    {
+      title: "Crypto Category Marathon",
+      reward: 2,
+      desc: "Go live in the Twitch Crypto category for 60 minutes with $CONTENTWORK displayed on-screen the entire stream.",
+    },
+    {
+      title: "Street Interview Challenge",
+      reward: 5,
+      desc: 'Go live IRL and ask 25 strangers:<span class="quote">"Have you ever bought a memecoin?"</span><span class="note">Must be completed in one stream.</span>',
+      raw: true,
+    },
+    {
+      title: "Whitepaper Speedrun",
+      reward: 3,
+      desc: "Read a random memecoin whitepaper live and explain it to your audience in under 15 minutes.",
+    },
+    {
+      title: "Meme Creation Stream",
+      reward: 4,
+      desc: "Create 10 original memes live during a single broadcast.",
+    },
+    {
+      title: "Coin Review Marathon",
+      reward: 6,
+      desc: 'Review 50 Pump.fun coins live on stream.<span class="note">No prerecorded content allowed.</span>',
+      raw: true,
+    },
+    {
+      title: "Times Square Raid",
+      reward: 10,
+      desc: 'Go live from Times Square and get 10 people to say "$CONTENTWORK" on camera.',
+    },
+    {
+      title: "AI Content Factory",
+      reward: 5,
+      desc: "Generate 25 pieces of content live using AI tools while explaining your workflow.",
+    },
+    {
+      title: "Creator Grind",
+      reward: 8,
+      desc: 'Stream for 4 consecutive hours with the ticker visible at all times.<span class="note">Must remain in the Crypto category.</span>',
+      raw: true,
+    },
+    {
+      title: "TikTok Crosspost Challenge",
+      reward: 4,
+      desc: "Go live on Twitch and publish 10 clips from the stream to TikTok before ending the broadcast.",
+    },
+    {
+      title: "100 Viewer Challenge",
+      reward: 15,
+      desc: "Reach 100 concurrent viewers while displaying $CONTENTWORK on-screen and maintaining stream uptime for at least 90 minutes.",
+    },
+  ];
+
+  function escapeHTML(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function renderBounties() {
+    const grid = document.getElementById('bountyGrid');
+    grid.innerHTML = BOUNTIES.map(b => `
+      <article class="bounty">
+        <div class="top-bar">
+          <span class="live-dot">LIVE BOUNTY</span>
+          <span>OPEN</span>
+        </div>
+        <div class="body">
+          <h3>${escapeHTML(b.title)}</h3>
+          <div class="reward">Reward: <strong>${b.reward} SOL</strong></div>
+          <p class="desc">${b.raw ? b.desc : escapeHTML(b.desc)}</p>
+        </div>
+        <div class="foot">
+          <span class="status">Stream required</span>
+          <button class="claim" onclick="openWalletModal()">Claim</button>
+        </div>
+      </article>
+    `).join('');
+  }
+  renderBounties();
+
+  function openWalletModal() { document.getElementById('walletModal').classList.add('open'); }
+  function closeWalletModal() { document.getElementById('walletModal').classList.remove('open'); }
+  async function connectWallet(name) {
+    try {
+      if (name === 'Phantom' && window.solana && window.solana.isPhantom) {
+        const r = await window.solana.connect();
+        const pk = r.publicKey.toString();
+        const short = pk.slice(0,4) + '...' + pk.slice(-4);
+        document.querySelector('.select-wallet').textContent = short;
+        closeWalletModal();
+        return;
+      }
+      alert(name + ' wallet not detected. Install ' + name + ' and refresh.');
+    } catch (e) { console.error(e); }
+  }
+</script>
+</body>
+</html>
